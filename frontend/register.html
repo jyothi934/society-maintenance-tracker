@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center-auth">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+
+      <select id="role">
+        <option value="admin">Admin</option>
+        <option value="resident">Resident</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p class="link">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value;
+
+  const response = await fetch("http://127.0.0.1:5000/api/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password, role })
+  });
+
+  const data = await response.json();
+  document.getElementById("message").innerText = data.message;
+
+  if (response.ok) {
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 1200);
+  }
+});
+</script>
+
+</body>
+</html>

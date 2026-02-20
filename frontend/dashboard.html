@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+async function loadDashboardStats() {
+  const token = localStorage.getItem("token");
+
+  try {
+    const response = await fetch("http://127.0.0.1:5000/api/dashboard", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    const data = await response.json();
+
+    document.getElementById("residentCount").innerText = data.residents;
+    document.getElementById("complaintCount").innerText = data.complaints;
+    document.getElementById("paymentCount").innerText = data.payments;
+    document.getElementById("noticeCount").innerText = data.notices;
+
+  } catch (error) {
+    console.log("Error loading stats");
+  }
+}
+
+loadDashboardStats();
+</script>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+  <h2>Society Admin</h2>
+  <a href="dashboard.html" class="active">Dashboard</a>
+  <a href="residents.html">Residents</a>
+  <a href="#">Complaints</a>
+  <a href="#">Payments</a>
+  <a href="#">Notices</a>
+  <a href="login.html">Logout</a>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+  <div class="header">
+    <h1>Dashboard</h1>
+    <p>Welcome Back 👋</p>
+  </div>
+
+  <!-- ===== STATS GRID ===== -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <h3 id="residentCount">0</h3>
+      <p>Total Residents</p>
+    </div>
+
+    <div class="stat-card">
+      <h3 id="complaintCount">0</h3>
+      <p>Total Complaints</p>
+    </div>
+
+    <div class="stat-card">
+      <h3 id="paymentCount">0</h3>
+      <p>Total Payments</p>
+    </div>
+
+    <div class="stat-card">
+      <h3 id="noticeCount">0</h3>
+      <p>Total Notices</p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -7,6 +7,7 @@ from routes.maintenance_routes import maintenance_bp
 from routes.payment_routes import payment_bp
 from routes.complaint_routes import complaint_bp
 from routes.dashboard_routes import dashboard_bp
+from routes.admin_routes import admin_bp
 
 app = Flask(__name__)
 CORS(app)
@@ -17,6 +18,8 @@ app.register_blueprint(maintenance_bp)
 app.register_blueprint(payment_bp)
 app.register_blueprint(complaint_bp)
 app.register_blueprint(dashboard_bp)
+app.register_blueprint(admin_bp)
+
 
 # ✅ Add this here
 @app.route("/")
